@@ -48,8 +48,8 @@ public class JwtFilter extends GenericFilter {
 
                 if (!jwtUtil.checkTokenUsage(claims)) {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                    response.getWriter().write("Token excedió el número de usos permitidos");
-                    return; // detener aquí
+                    response.getWriter().write("Token excedido");
+                    return; 
                 }
 
                 UserDetails userDetails = userDetailsService.loadUserByUsername(claims.getBody().getSubject());

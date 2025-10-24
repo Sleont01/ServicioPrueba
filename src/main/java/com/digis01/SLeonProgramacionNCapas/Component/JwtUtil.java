@@ -35,7 +35,7 @@ public class JwtUtil {
                 .claim("role", role)
                 .setId(jti)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 60_000))
+                .setExpiration(new Date(System.currentTimeMillis() + 60 * 60_000))
                 .signWith(key)
                 .compact();
     }
@@ -48,7 +48,7 @@ public class JwtUtil {
     public boolean checkTokenUsage(Jws<Claims> claims) {
         String jti = claims.getBody().getId();
         int current = usageStore.getOrDefault(jti, 0);
-        if (current >= 2) {
+        if (current >= 15) {
             return false; // Token agotado
         }
         usageStore.put(jti, current + 1);

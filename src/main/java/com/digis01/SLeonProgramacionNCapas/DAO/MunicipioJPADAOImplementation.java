@@ -31,7 +31,7 @@ public class MunicipioJPADAOImplementation implements IMunicipioJPADAO{
 
         try {
 
-            TypedQuery<Municipio> queryMunicipio = entityManager.createQuery("FROM Municipio WHERE Estado.IdEstado = :idEstado", Municipio.class);       
+            TypedQuery<Municipio> queryMunicipio = entityManager.createQuery("FROM Municipio WHERE estado.idEstado = :idEstado", Municipio.class);       
             queryMunicipio.setParameter("idEstado", IdEstado);
 
             List<Municipio> municipios = queryMunicipio.getResultList();

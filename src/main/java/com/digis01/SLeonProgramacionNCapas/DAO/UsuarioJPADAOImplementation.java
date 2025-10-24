@@ -49,6 +49,7 @@ public class UsuarioJPADAOImplementation implements IUsuarioJPADAO{
             usuario.Direcciones.get(0).Usuario = usuario;
             entityManager.persist(usuario);
             result.correct = true;
+            result.object = usuario;
             
         } catch (Exception ex) {
             result.correct = false;
@@ -98,6 +99,7 @@ public class UsuarioJPADAOImplementation implements IUsuarioJPADAO{
                 usuarioBD.setImagen(usuario.getImagen());
                 entityManager.merge(usuarioBD);
                 result.correct = true;
+                result.object = usuarioBD;
             } else {
                 result.errorMessage = "Usuario no existe";
             }
@@ -124,7 +126,7 @@ public Result Delete(int idUsuario) {
             result.errorMessage = "Usuario no encontrado";
             return result;
         }
-
+        result.object = usuarioJPA;
         entityManager.remove(usuarioJPA);
         result.correct = true;
     } catch (Exception ex) {

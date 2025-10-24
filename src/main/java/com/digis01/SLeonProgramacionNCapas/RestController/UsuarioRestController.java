@@ -4,6 +4,7 @@
  */
 package com.digis01.SLeonProgramacionNCapas.RestController;
 
+import com.digis01.SLeonProgramacionNCapas.Component.JwtUtil;
 import com.digis01.SLeonProgramacionNCapas.DAO.IRepositoryUsuario;
 import com.digis01.SLeonProgramacionNCapas.DAO.UsuarioJPADAOImplementation;
 import com.digis01.SLeonProgramacionNCapas.JPA.Colonia;
@@ -12,6 +13,7 @@ import com.digis01.SLeonProgramacionNCapas.JPA.ErrorCM;
 import com.digis01.SLeonProgramacionNCapas.JPA.Result;
 import com.digis01.SLeonProgramacionNCapas.JPA.Rol;
 import com.digis01.SLeonProgramacionNCapas.JPA.Usuario;
+import com.digis01.SLeonProgramacionNCapas.Service.EmailService;
 import com.digis01.SLeonProgramacionNCapas.Service.ServiceUsuario;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -19,6 +21,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.mail.MessagingException;
 import static jakarta.persistence.GenerationType.UUID;
 import jakarta.servlet.http.HttpSession;
 import java.io.BufferedReader;
@@ -41,6 +44,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.ss.usermodel.DateUtil;
@@ -842,12 +846,62 @@ public ResponseEntity deleteusuario(@PathVariable int idUsuario) {
 //    Result result = ServiceUsuario.Delete(idUsuario);
 //        return ResponseEntity.ok(result);
     
-}
+}}
+//
+//    @Autowired
+//    private IRepositoryUsuario usuarioRepository;
+//
+//    @Autowired
+//    private EmailService emailService;
+//
+//@PostMapping("/request")
+//public ResponseEntity<?> requestReset(@RequestBody Map<String, String> request) throws MessagingException {
+//    String email = request.get("email");
+//    Usuario user = usuarioRepository.findByEmail(email);
+//
+//    if (user == null) 
+//        return ResponseEntity.badRequest().body("Correo no registrado");
+//
+//    String token = UUID.toString();
+//    user.setResetToken(token);
+//    user.setTokenExpiry(LocalDateTime.now().plusMinutes(2)); 
+//    usuarioRepository.save(user);
+//
+//    emailService.sendResetEmail(email, token);
+//
+//    return ResponseEntity.ok("Correo de recuperación enviado");
+//}
+
+//@PostMapping("/reset")
+//public ResponseEntity<?> resetPassword(@RequestBody Map<String, String> request) throws MessagingException {
+//    String token = request.get("token");
+//    String password = request.get("password");
+//
+//    Usuario user = usuarioRepository.findByTokenRecuperacion(token);
+//    if (user == null)
+//        return ResponseEntity.badRequest().body("Token inválido");
+//
+//    if (user.getTokenExpiry() == null || user.getTokenExpiry().isBefore(LocalDateTime.now()))
+//        return ResponseEntity.badRequest().body("Token expirado");
+//
+//    
+//    user.setPassword(password);
+//    user.setResetToken(null);
+//    user.setTokenExpiry(null);
+//    usuarioRepository.save(user);
+//
+//    emailService.sendConfirmationEmail(user.getEmail());
+//    return ResponseEntity.ok("Contraseña actualizada correctamente");
+//}
 
 
 
 
-}
+
+
+
+
+
 
 
 

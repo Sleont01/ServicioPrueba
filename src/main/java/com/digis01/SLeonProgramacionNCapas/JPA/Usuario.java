@@ -21,6 +21,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -52,10 +53,10 @@ public class Usuario {
     private String ApellidoMaterno;
    
     @Column(name = "username")
-    private String Username;
+    private String userName;
    
     @Column(name = "email")
-    private String Email;
+    private String email;
     
     @Column(name = "password")
     private String Password;
@@ -84,6 +85,7 @@ public class Usuario {
     @Column(name = "status")
     private int Status;
     
+    
     @OneToMany(mappedBy = "Usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     public List<com.digis01.SLeonProgramacionNCapas.JPA.Direccion> Direcciones = new ArrayList<>();
     
@@ -104,8 +106,8 @@ public class Usuario {
         this.ApellidoPaterno = ApellidoPaterno;
         this.FechaNacimiento = FechaNacimiento;
         this.ApellidoMaterno = ApellidoMaterno;
-        this.Username = Username;
-        this.Email = Email;
+        this.userName = Username;
+        this.email = Email;
         this.Password = Password;
         this.Sexo = Sexo;
         this.Telefono = Telefono;
@@ -139,8 +141,8 @@ public class Usuario {
         this.ApellidoPaterno = ApellidoPaterno;
         this.FechaNacimiento = FechaNacimiento;
         this.ApellidoMaterno = ApellidoMaterno;
-        this.Username = Username;
-        this.Email = Email;
+        this.userName = Username;
+        this.email = Email;
         this.Password = Password;
         this.Sexo = Sexo;
         this.Telefono = Telefono;
@@ -183,19 +185,19 @@ public class Usuario {
     }
 
     public String getUsername() {
-        return Username;
+        return userName;
     }
 
     public void setUsername(String Username) {
-        this.Username = Username;
+        this.userName = Username;
     }
 
     public String getEmail() {
-        return Email;
+        return email;
     }
 
     public void setEmail(String Email) {
-        this.Email = Email;
+        this.email = Email;
     }
 
     public String getPassword() {
@@ -264,6 +266,8 @@ public class Usuario {
     public void setStatus(int Status) {
         this.Status = Status;
     }
+
+    
     
     
 

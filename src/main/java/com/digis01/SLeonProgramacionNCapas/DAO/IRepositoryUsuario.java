@@ -5,6 +5,7 @@
 package com.digis01.SLeonProgramacionNCapas.DAO;
 
 import com.digis01.SLeonProgramacionNCapas.JPA.Usuario;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
@@ -13,5 +14,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface IRepositoryUsuario extends JpaRepository<Usuario, Integer>{
  
-     Usuario findByUserName(String UserName);
+     Usuario findByUserName(String username);
+     
+     Usuario findByEmail(String email);
+     
+//     Usuario findByTokenRecuperacion(String token);
 }

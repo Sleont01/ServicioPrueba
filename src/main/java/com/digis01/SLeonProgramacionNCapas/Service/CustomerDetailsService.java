@@ -10,11 +10,13 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author digis
  */
+@Service
 public class CustomerDetailsService implements UserDetailsService{
     
      private final IRepositoryUsuario iUsuario;
@@ -24,8 +26,8 @@ public class CustomerDetailsService implements UserDetailsService{
     }
     
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-         Usuario usuario = iUsuario.findByUserName(username);
+    public UserDetails loadUserByUsername(String Username) throws UsernameNotFoundException {
+         Usuario usuario = iUsuario.findByUserName(Username);
         
         return User.withUsername(usuario.getUsername())
                 .password(usuario.getPassword())

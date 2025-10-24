@@ -85,7 +85,7 @@ public ResponseEntity<Result> getEstadosByPais(@PathVariable int idPais) {
 
         if (estados != null && !estados.isEmpty()) {
             result.correct = true;
-            result.object = estados; // aquí sí devuelves la lista
+            result.object = estados; 
             return ResponseEntity.status(200).body(result);
         } else {
             result.correct = false;

@@ -8,7 +8,9 @@ import com.digis01.SLeonProgramacionNCapas.DAO.IRepositoryUsuario;
 import com.digis01.SLeonProgramacionNCapas.JPA.Result;
 import com.digis01.SLeonProgramacionNCapas.JPA.Rol;
 import com.digis01.SLeonProgramacionNCapas.JPA.Usuario;
+import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -199,8 +201,49 @@ public class ServiceUsuario {
 
         return result;
     }
-
     
+//    @Autowired
+//private IRepositoryUsuario usuarioRepository;
+//
+//@Autowired
+//private EmailService emailService;
+//
+//public boolean recuperarContrasena(String correo) {
+//    // Buscar usuario por correo
+//    Usuario usuario = usuarioRepository.findByEmail(correo);
+//
+//    // Validar si el usuario existe
+//    if (usuario != null) {
+//        String nuevaContrasena = generarNuevaContrasena();
+//        usuario.setPassword(nuevaContrasena);
+//        usuarioRepository.save(usuario);
+//
+//        String mensaje = "Hola " + usuario.getNombre() + 
+//                         ", tu nueva contraseña es: " + nuevaContrasena;
+//
+////        emailService.enviarCorreo(usuario.getEmail(), 
+////                                  "Recuperación de contraseña", 
+////                                  mensaje);
+//
+//        return true;
+//    } else {
+//        return false;
+//    }
+//}
+//
+//
+//    private String generarNuevaContrasena() {
+//        int longitud = 8;
+//        String caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+//        StringBuilder sb = new StringBuilder();
+//
+//        for (int i = 0; i < longitud; i++) {
+//            int index = (int) (Math.random() * caracteres.length());
+//            sb.append(caracteres.charAt(index));
+//        }
+//
+//        return sb.toString();
+//    }
 
     
 }

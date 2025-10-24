@@ -64,6 +64,7 @@ public class DireccionJPADAOImplementation implements IDireccionJPADAO {
                 direccionBD.setColonia(coloniaRef);
                 entityManager.merge(direccionBD);
                 result.correct = true;
+                result.object = direccionBD;
               
             } else {
                
@@ -94,7 +95,8 @@ public Result ADD(com.digis01.SLeonProgramacionNCapas.JPA.Usuario usuarioJPA) {
 
             entityManager.persist(direccionJPA);
             
-            result.correct = true; 
+            result.correct = true;
+            result.object = direccionJPA;
 
         } catch (Exception ex) {
             result.correct = false;
@@ -123,6 +125,7 @@ public Result ADD(com.digis01.SLeonProgramacionNCapas.JPA.Usuario usuarioJPA) {
 
         entityManager.remove(direccionJPA);
         result.correct = true;
+        result.object = direccionJPA;
     } catch (Exception ex) {
         result.correct = false;
         result.errorMessage = ex.getLocalizedMessage();

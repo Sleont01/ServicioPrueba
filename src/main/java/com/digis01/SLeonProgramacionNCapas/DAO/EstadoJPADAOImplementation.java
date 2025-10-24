@@ -26,7 +26,7 @@ public class EstadoJPADAOImplementation implements IEstadoJPADAO {
         Result result = new Result();
 
         try { 
-            TypedQuery<Estado> queryEstado = entityManager.createQuery("FROM Estado WHERE Pais.IdPais = :idPais", Estado.class);       
+            TypedQuery<Estado> queryEstado = entityManager.createQuery("FROM Estado WHERE pais.idPais = :idPais", Estado.class);       
             queryEstado.setParameter("idPais", IdPais);
             List<Estado> estados = queryEstado.getResultList();
 

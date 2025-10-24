@@ -26,8 +26,8 @@ public class PaisJPADAOImplementation implements IPaisJPADAO{
          Result result = new Result();
 
         try {
-
-            TypedQuery<Pais> queryPais = entityManager.createQuery("FROM Pais ORDER BY IdPais", Pais.class);
+//IdPais
+            TypedQuery<Pais> queryPais = entityManager.createQuery("FROM Pais ORDER BY idPais", Pais.class);
             result.object = queryPais.getResultList();
             
             

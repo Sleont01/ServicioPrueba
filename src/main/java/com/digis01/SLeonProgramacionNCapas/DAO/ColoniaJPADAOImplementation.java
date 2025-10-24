@@ -30,8 +30,8 @@ public class ColoniaJPADAOImplementation implements IColoniaJPADAO{
 
         try {
 
-            TypedQuery<Colonia> queryColonia = entityManager.createQuery("FROM Colonia WHERE Municipio.IdMunicipio = :IdMunicipio", Colonia.class);       
-            queryColonia.setParameter("IdMunicipio", IdMunicipio);
+            TypedQuery<Colonia> queryColonia = entityManager.createQuery("FROM Colonia WHERE municipio.idMunicipio = :idMunicipio", Colonia.class);       
+            queryColonia.setParameter("idMunicipio", IdMunicipio);
 
             List<Colonia> colonias = queryColonia.getResultList();
 
